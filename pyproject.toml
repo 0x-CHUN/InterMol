@@ -1,0 +1,36 @@
+[project]
+name = "intermol"
+version = "0.1.0"
+description = "A Python framework for converting molecular simulation files between different MD engines"
+readme = "README.md"
+license = "LGPL-3.0-or-later"
+authors = [
+    { name = "CHUN", email = "chunhui.xie@qq.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "parmed>=4.0.0,<5",
+    "numpy>=1.26.0",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: GNU Lesser General Public License v3 or later (LGPLv3+)",
+    "Operating System :: OS Independent",
+]
+
+[project.scripts]
+intermol = "intermol.convert:main"
+
+[build-system]
+requires = ["uv_build>=0.10.12,<0.11.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+test = ["pytest>=7.4"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
